@@ -1,0 +1,22 @@
+# OPC-UA endpoint the bridge connects to.
+endpoint: "opc.tcp://localhost:4840/freeopcua/server/"
+timeout: 10.0
+
+# Optional authentication. Use ${VAR} to pull from the environment.
+# username: "${OPCUA_USER}"
+# password: "${OPCUA_PASS}"
+# security_string: "Basic256Sha256,SignAndEncrypt,cert.pem,key.pem"
+
+# Friendly names the agent can read. Keep this tight in production.
+tags:
+  line1_temperature: "ns=2;i=2"
+  line1_pressure: "ns=2;i=3"
+  line1_status: "ns=2;s=Line1.Status"
+
+# When true, the agent can only touch tags listed above and cannot browse.
+lock_to_allowlist: true
+
+# Writes are off by default. Enable deliberately and list only safe tags.
+write_enabled: false
+writable_tags:
+  - line1_setpoint
